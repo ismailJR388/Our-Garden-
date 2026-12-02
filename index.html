@@ -2,370 +2,373 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Celestial Garden — Hyper-Realistic 3D &amp; Mobile</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>Celestial Garden — Mobile Controller Fixed</title>
   <style>
-* {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
-  user-select: none;
-  -webkit-user-select: none;
-  -webkit-touch-callout: none;
-  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
-}
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      user-select: none;
+      -webkit-user-select: none;
+      -webkit-touch-callout: none;
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    }
 
-body, html {
-  width: 100%;
-  height: 100%;
-  overflow: hidden;
-  touch-action: none;
-  background: #87ceeb;
-}
+    body, html {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      touch-action: none;
+      background: #87ceeb;
+    }
 
-#canvas-container {
-  position: fixed;
-  inset: 0;
-  z-index: 1;
-  touch-action: none;
-}
+    #canvas-container {
+      position: fixed;
+      inset: 0;
+      z-index: 1;
+      touch-action: none;
+    }
 
-.hidden {
-  display: none !important;
-}
+    .hidden {
+      display: none !important;
+    }
 
-/* Glassmorphism Lobby */
-.glass-panel {
-  position: fixed;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-  z-index: 20;
-  width: min(420px, 92vw);
-  max-height: 92vh;
-  overflow-y: auto;
-  padding: 22px 18px;
-  border-radius: 22px;
-  background: rgba(255, 255, 255, 0.88);
-  backdrop-filter: blur(18px);
-  box-shadow: 0 20px 50px rgba(20, 40, 80, 0.28);
-  border: 1px solid rgba(255, 255, 255, 0.95);
-  text-align: center;
-  color: #1e293b;
-}
+    /* Glassmorphism Lobby */
+    .glass-panel {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      z-index: 100;
+      width: min(420px, 92vw);
+      max-height: 92vh;
+      overflow-y: auto;
+      padding: 22px 18px;
+      border-radius: 22px;
+      background: rgba(255, 255, 255, 0.9);
+      backdrop-filter: blur(18px);
+      box-shadow: 0 20px 50px rgba(20, 40, 80, 0.28);
+      border: 1px solid rgba(255, 255, 255, 0.95);
+      text-align: center;
+      color: #1e293b;
+    }
 
-.glass-panel h1 {
-  font-size: 1.55rem;
-  font-weight: 800;
-  color: #1e3a8a;
-}
+    .glass-panel h1 {
+      font-size: 1.55rem;
+      font-weight: 800;
+      color: #1e3a8a;
+    }
 
-.subtitle {
-  font-size: 0.85rem;
-  color: #64748b;
-  margin-bottom: 16px;
-}
+    .subtitle {
+      font-size: 0.85rem;
+      color: #64748b;
+      margin-bottom: 16px;
+    }
 
-.character-select {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 10px;
-  margin-bottom: 16px;
-}
+    .character-select {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
 
-.role-btn {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 4px;
-  padding: 12px 8px;
-  border-radius: 14px;
-  border: 2px solid #cbd5e1;
-  background: #f8fafc;
-  cursor: pointer;
-  transition: all 0.2s ease;
-}
+    .role-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      padding: 12px 8px;
+      border-radius: 14px;
+      border: 2px solid #cbd5e1;
+      background: #f8fafc;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
 
-.role-btn.active {
-  border-color: #2563eb;
-  background: #eff6ff;
-  box-shadow: 0 4px 14px rgba(37, 99, 235, 0.2);
-}
+    .role-btn.active {
+      border-color: #2563eb;
+      background: #eff6ff;
+      box-shadow: 0 4px 14px rgba(37, 99, 235, 0.2);
+    }
 
-.badge {
-  font-size: 0.65rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  padding: 2px 8px;
-  border-radius: 99px;
-  color: #fff;
-}
-.badge.blue { background: #1d4ed8; }
-.badge.gold { background: #b45309; }
+    .badge {
+      font-size: 0.65rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      padding: 2px 8px;
+      border-radius: 99px;
+      color: #fff;
+    }
+    .badge.blue { background: #1d4ed8; }
+    .badge.gold { background: #b45309; }
 
-.network-box {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-  background: rgba(241, 245, 249, 0.95);
-  padding: 14px;
-  border-radius: 14px;
-}
+    .network-box {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      background: rgba(241, 245, 249, 0.95);
+      padding: 14px;
+      border-radius: 14px;
+    }
 
-.room-row {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 6px;
-  font-size: 0.82rem;
-}
+    .room-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      font-size: 0.82rem;
+    }
 
-#my-peer-id {
-  font-family: monospace;
-  background: #e2e8f0;
-  padding: 4px 7px;
-  border-radius: 6px;
-  color: #0f172a;
-}
+    #my-peer-id {
+      font-family: monospace;
+      background: #e2e8f0;
+      padding: 4px 7px;
+      border-radius: 6px;
+      color: #0f172a;
+    }
 
-input[type="text"] {
-  flex: 1;
-  min-width: 0;
-  padding: 9px 10px;
-  border-radius: 8px;
-  border: 1px solid #cbd5e1;
-  font-size: 0.82rem;
-  outline: none;
-  user-select: text;
-  -webkit-user-select: text;
-}
+    input[type="text"] {
+      flex: 1;
+      min-width: 0;
+      padding: 9px 10px;
+      border-radius: 8px;
+      border: 1px solid #cbd5e1;
+      font-size: 0.82rem;
+      outline: none;
+      user-select: text;
+      -webkit-user-select: text;
+    }
 
-button {
-  cursor: pointer;
-  border: none;
-  font-weight: 600;
-}
+    button {
+      cursor: pointer;
+      border: none;
+      font-weight: 600;
+    }
 
-.small-btn {
-  padding: 6px 10px;
-  border-radius: 6px;
-  background: #334155;
-  color: #fff;
-  font-size: 0.75rem;
-}
+    .small-btn {
+      padding: 6px 10px;
+      border-radius: 6px;
+      background: #334155;
+      color: #fff;
+      font-size: 0.75rem;
+    }
 
-.primary-btn {
-  padding: 9px 14px;
-  border-radius: 8px;
-  background: #2563eb;
-  color: #fff;
-  font-size: 0.82rem;
-}
+    .primary-btn {
+      padding: 9px 14px;
+      border-radius: 8px;
+      background: #2563eb;
+      color: #fff;
+      font-size: 0.82rem;
+    }
 
-.secondary-btn {
-  width: 100%;
-  padding: 12px;
-  border-radius: 12px;
-  background: linear-gradient(135deg, #1e3a8a, #3b82f6);
-  color: #fff;
-  font-size: 0.9rem;
-  box-shadow: 0 6px 18px rgba(37, 99, 235, 0.3);
-}
+    .secondary-btn {
+      width: 100%;
+      padding: 12px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #1e3a8a, #3b82f6);
+      color: #fff;
+      font-size: 0.9rem;
+      box-shadow: 0 6px 18px rgba(37, 99, 235, 0.3);
+    }
 
-.divider {
-  margin: 4px 0;
-  font-size: 0.68rem;
-  color: #94a3b8;
-  font-weight: 700;
-}
+    .divider {
+      margin: 4px 0;
+      font-size: 0.68rem;
+      color: #94a3b8;
+      font-weight: 700;
+    }
 
-#connection-status {
-  margin-top: 10px;
-  font-size: 0.78rem;
-  color: #475569;
-}
+    #connection-status {
+      margin-top: 10px;
+      font-size: 0.78rem;
+      color: #475569;
+    }
 
-/* Responsive HUD */
-#hud {
-  position: fixed;
-  inset: 0;
-  z-index: 5;
-  pointer-events: none;
-}
+    /* In-Game HUD - Explicitly higher z-index and enabled pointer-events for controllers */
+    #hud {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      pointer-events: none;
+    }
 
-.glass-chip {
-  position: absolute;
-  top: 12px;
-  left: 50%;
-  transform: translateX(-50%);
-  max-width: 92vw;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  background: rgba(255, 255, 255, 0.82);
-  backdrop-filter: blur(10px);
-  padding: 6px 14px;
-  border-radius: 99px;
-  font-size: 0.78rem;
-  font-weight: 600;
-  color: #1e293b;
-  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12);
-  white-space: nowrap;
-}
+    .glass-chip {
+      position: absolute;
+      top: 12px;
+      left: 50%;
+      transform: translateX(-50%);
+      max-width: 92vw;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(10px);
+      padding: 6px 14px;
+      border-radius: 99px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: #1e293b;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12);
+      white-space: nowrap;
+      pointer-events: auto;
+    }
 
-.sep {
-  margin: 0 6px;
-  color: #94a3b8;
-}
+    .sep {
+      margin: 0 6px;
+      color: #94a3b8;
+    }
 
-#emote-banner {
-  position: absolute;
-  top: 48px;
-  left: 50%;
-  transform: translateX(-50%);
-  pointer-events: auto;
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  background: rgba(30, 58, 138, 0.92);
-  color: #fff;
-  padding: 7px 14px;
-  border-radius: 99px;
-  font-size: 0.8rem;
-  box-shadow: 0 6px 20px rgba(30, 58, 138, 0.35);
-  white-space: nowrap;
-}
+    #emote-banner {
+      position: absolute;
+      top: 52px;
+      left: 50%;
+      transform: translateX(-50%);
+      pointer-events: auto;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: rgba(30, 58, 138, 0.95);
+      color: #fff;
+      padding: 7px 14px;
+      border-radius: 99px;
+      font-size: 0.8rem;
+      box-shadow: 0 6px 20px rgba(30, 58, 138, 0.35);
+      white-space: nowrap;
+    }
 
-#btn-stop-emote {
-  background: #ef4444;
-  color: #fff;
-  padding: 4px 10px;
-  border-radius: 99px;
-  font-size: 0.72rem;
-}
+    #btn-stop-emote {
+      background: #ef4444;
+      color: #fff;
+      padding: 4px 10px;
+      border-radius: 99px;
+      font-size: 0.72rem;
+    }
 
-/* Proximity Prompts (Positioned safely above joystick) */
-.prompt-panel {
-  position: absolute;
-  bottom: 158px;
-  left: 50%;
-  transform: translateX(-50%);
-  width: min(320px, 88vw);
-  pointer-events: auto;
-  background: rgba(255, 255, 255, 0.92);
-  backdrop-filter: blur(14px);
-  padding: 12px 14px;
-  border-radius: 18px;
-  box-shadow: 0 12px 32px rgba(15, 23, 42, 0.22);
-  border: 1px solid #fff;
-  text-align: center;
-  animation: popUp 0.2s ease-out;
-}
+    /* Proximity Prompts */
+    .prompt-panel {
+      position: absolute;
+      bottom: 165px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: min(320px, 88vw);
+      pointer-events: auto;
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(14px);
+      padding: 12px 14px;
+      border-radius: 18px;
+      box-shadow: 0 12px 32px rgba(15, 23, 42, 0.25);
+      border: 1px solid #fff;
+      text-align: center;
+      animation: popUp 0.2s ease-out;
+    }
 
-@keyframes popUp {
-  from { opacity: 0; transform: translate(-50%, 10px); }
-  to { opacity: 1; transform: translate(-50%, 0); }
-}
+    @keyframes popUp {
+      from { opacity: 0; transform: translate(-50%, 10px); }
+      to { opacity: 1; transform: translate(-50%, 0); }
+    }
 
-.prompt-title {
-  font-size: 0.7rem;
-  font-weight: 800;
-  text-transform: uppercase;
-  letter-spacing: 0.8px;
-  color: #475569;
-  margin-bottom: 8px;
-}
+    .prompt-title {
+      font-size: 0.7rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      color: #475569;
+      margin-bottom: 8px;
+    }
 
-.prompt-actions {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 8px;
-}
+    .prompt-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
 
-.action-btn {
-  padding: 9px 10px;
-  border-radius: 12px;
-  background: #1e3a8a;
-  color: #fff;
-  font-size: 0.82rem;
-  box-shadow: 0 4px 10px rgba(30, 58, 138, 0.25);
-}
+    .action-btn {
+      padding: 9px 10px;
+      border-radius: 12px;
+      background: #1e3a8a;
+      color: #fff;
+      font-size: 0.82rem;
+      box-shadow: 0 4px 10px rgba(30, 58, 138, 0.25);
+    }
 
-.action-btn:active {
-  background: #2563eb;
-  transform: scale(0.96);
-}
+    .action-btn:active {
+      background: #2563eb;
+      transform: scale(0.96);
+    }
 
-.action-btn.gold-glow {
-  width: 100%;
-  background: linear-gradient(135deg, #d97706, #f59e0b);
-  box-shadow: 0 4px 16px rgba(245, 158, 11, 0.45);
-}
+    .action-btn.gold-glow {
+      width: 100%;
+      background: linear-gradient(135deg, #d97706, #f59e0b);
+      box-shadow: 0 4px 16px rgba(245, 158, 11, 0.45);
+    }
 
-/* Bottom-Left Mobile Virtual Joystick */
-#joystick-zone {
-  position: absolute;
-  bottom: 22px;
-  left: 22px;
-  width: 120px;
-  height: 120px;
-  pointer-events: auto;
-  touch-action: none;
-  z-index: 15;
-}
+    /* CRITICAL MOBILE CONTROLLERS: Bottom-Left Joystick & Bottom-Right Run Button */
+    #joystick-zone {
+      position: fixed;
+      bottom: 24px;
+      left: 24px;
+      width: 130px;
+      height: 130px;
+      pointer-events: auto !important;
+      touch-action: none;
+      z-index: 999;
+    }
 
-#joystick-base {
-  width: 100%;
-  height: 100%;
-  border-radius: 50%;
-  background: rgba(255, 255, 255, 0.28);
-  backdrop-filter: blur(8px);
-  border: 2px solid rgba(255, 255, 255, 0.65);
-  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.2);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  position: relative;
-}
+    #joystick-base {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.35);
+      backdrop-filter: blur(8px);
+      border: 2px solid rgba(255, 255, 255, 0.8);
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.25);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
 
-#joystick-knob {
-  width: 48px;
-  height: 48px;
-  border-radius: 50%;
-  background: radial-gradient(circle at 35% 35%, #ffffff, #cbd5e1);
-  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.35);
-  position: absolute;
-  transform: translate(0px, 0px);
-  transition: transform 0.05s linear;
-}
+    #joystick-knob {
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 35%, #ffffff, #cbd5e1);
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.4);
+      position: absolute;
+      transform: translate(0px, 0px);
+      pointer-events: none;
+    }
 
-/* Bottom-Right Sprint Toggle */
-#mobile-right-controls {
-  position: absolute;
-  bottom: 34px;
-  right: 24px;
-  pointer-events: auto;
-  z-index: 15;
-}
+    #mobile-right-controls {
+      position: fixed;
+      bottom: 32px;
+      right: 28px;
+      pointer-events: auto !important;
+      z-index: 999;
+    }
 
-.touch-action-btn {
-  width: 68px;
-  height: 68px;
-  border-radius: 50%;
-  background: rgba(255, 255, 255, 0.35);
-  backdrop-filter: blur(8px);
-  border: 2px solid rgba(255, 255, 255, 0.75);
-  color: #0f172a;
-  font-size: 0.85rem;
-  font-weight: 700;
-  box-shadow: 0 8px 20px rgba(15, 23, 42, 0.2);
-}
+    .touch-action-btn {
+      width: 72px;
+      height: 72px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.45);
+      backdrop-filter: blur(8px);
+      border: 2px solid rgba(255, 255, 255, 0.9);
+      color: #0f172a;
+      font-size: 0.85rem;
+      font-weight: 700;
+      box-shadow: 0 8px 20px rgba(15, 23, 42, 0.25);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
 
-.touch-action-btn.active {
-  background: rgba(37, 99, 235, 0.85);
-  color: #fff;
-  border-color: #93c5fd;
-}
-</style>
+    .touch-action-btn.active {
+      background: rgba(37, 99, 235, 0.9);
+      color: #fff;
+      border-color: #93c5fd;
+    }
+  </style>
   <script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
   <script type="importmap">
     {
@@ -410,7 +413,7 @@ button {
       <div class="divider"><span>OR PLAY IMMEDIATELY</span></div>
       <button id="btn-solo-companion" class="secondary-btn">Enter Garden with AI Partner</button>
     </div>
-    <p id="connection-status">Ready for mobile &amp; desktop...</p>
+    <p id="connection-status">Mobile joystick &amp; touch controls active...</p>
   </div>
 
   <!-- In-Game HUD -->
@@ -460,11 +463,6 @@ button {
 import * as THREE from 'three';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 
-/**
- * ============================================================================
- * 1. HYPER-REALISTIC PROCEDURAL PBR MATERIAL & NORMAL/ROUGHNESS FACTORY
- * ============================================================================
- */
 class PBRMaterialFactory {
   static createDetailedTextures(width, height, type) {
     const colorCanvas = document.createElement('canvas');
@@ -478,7 +476,6 @@ class PBRMaterialFactory {
     const rCtx = roughCanvas.getContext('2d');
 
     if (type === 'marble') {
-      // Rich veined cream/white marble
       cCtx.fillStyle = '#f5f2eb';
       cCtx.fillRect(0, 0, width, height);
       bCtx.fillStyle = '#808080';
@@ -486,7 +483,6 @@ class PBRMaterialFactory {
       rCtx.fillStyle = '#555555';
       rCtx.fillRect(0, 0, width, height);
 
-      // Subtle marble veins
       for (let v = 0; v < 22; v++) {
         cCtx.strokeStyle = v % 2 === 0 ? 'rgba(185, 180, 170, 0.28)' : 'rgba(215, 210, 200, 0.35)';
         cCtx.lineWidth = 1 + Math.random() * 2.5;
@@ -502,7 +498,6 @@ class PBRMaterialFactory {
         cCtx.stroke();
       }
 
-      // Ashlar stone tile joints
       cCtx.strokeStyle = 'rgba(145, 140, 132, 0.45)';
       bCtx.strokeStyle = '#202020';
       rCtx.strokeStyle = '#d0d0d0';
@@ -532,7 +527,6 @@ class PBRMaterialFactory {
         }
       }
     } else if (type === 'grass') {
-      // Multi-tone organic grass blades
       cCtx.fillStyle = '#6da343';
       cCtx.fillRect(0, 0, width, height);
       bCtx.fillStyle = '#707070';
@@ -548,7 +542,6 @@ class PBRMaterialFactory {
         bCtx.fillRect(gx, gy, 2, 5);
       }
     } else if (type === 'fabric') {
-      // Fine silk/linen weave
       cCtx.fillStyle = '#ffffff';
       cCtx.fillRect(0, 0, width, height);
       bCtx.fillStyle = '#808080';
@@ -565,7 +558,6 @@ class PBRMaterialFactory {
         bCtx.fillRect(x, 0, 1.5, height);
       }
     } else if (type === 'roof') {
-      // Scalloped pastel slate/ceramic shingles
       cCtx.fillStyle = '#a8cad0';
       cCtx.fillRect(0, 0, width, height);
       bCtx.fillStyle = '#808080';
@@ -712,16 +704,11 @@ class PBRMaterialFactory {
   }
 }
 
-/**
- * ============================================================================
- * 2. SOLID PHYSICS & COLLISION SOLVER (Prevents any clipping/walk-through)
- * ============================================================================
- */
 class CollisionWorld {
   constructor() {
-    this.circles = []; // { x, z, r }
-    this.boxes = [];   // { minX, maxX, minZ, maxZ }
-    this.maxRadius = 17.6; // Perimeter garden wall inner bound
+    this.circles = [];
+    this.boxes = [];
+    this.maxRadius = 17.6;
   }
 
   addCircle(x, z, r) {
@@ -729,12 +716,10 @@ class CollisionWorld {
   }
 
   addBox(cx, cz, width, depth, rotY = 0) {
-    // Store oriented or axis-aligned bounding box
     this.boxes.push({ cx, cz, hw: width * 0.5, hd: depth * 0.5, rotY });
   }
 
   resolveMovement(pos, entityRadius = 0.34) {
-    // 1. Keep inside outer perimeter stone wall & cypress ring
     const distFromOrigin = Math.hypot(pos.x, pos.z);
     if (distFromOrigin > this.maxRadius - entityRadius) {
       const scale = (this.maxRadius - entityRadius) / distFromOrigin;
@@ -742,7 +727,6 @@ class CollisionWorld {
       pos.z *= scale;
     }
 
-    // 2. Circle-vs-Circle solid obstacles (Pillars, Cake Table, Shrubs, Trees)
     for (let iter = 0; iter < 2; iter++) {
       for (const c of this.circles) {
         const dx = pos.x - c.x;
@@ -760,7 +744,6 @@ class CollisionWorld {
         }
       }
 
-      // 3. Circle-vs-Oriented-Box solid obstacles (Gazebo Railings, Tea Cart, Chairs)
       for (const b of this.boxes) {
         const cos = Math.cos(-b.rotY);
         const sin = Math.sin(-b.rotY);
@@ -797,11 +780,6 @@ class CollisionWorld {
   }
 }
 
-/**
- * ============================================================================
- * 3. WEB AUDIO SYNTHESIZER
- * ============================================================================
- */
 class SoundEngine {
   constructor() {
     this.ctx = null;
@@ -854,11 +832,6 @@ class SoundEngine {
   }
 }
 
-/**
- * ============================================================================
- * 4. HYPER-DETAILED FANTASY GAZEBO & GARDEN BUILDER (Matching Images 1 & 2)
- * ============================================================================
- */
 class FantasyGardenBuilder {
   constructor(scene, materials, collider) {
     this.scene = scene;
@@ -883,7 +856,6 @@ class FantasyGardenBuilder {
   }
 
   buildSkyAndLighting() {
-    // Rich Sky Gradient Dome
     const skyCanvas = document.createElement('canvas');
     skyCanvas.width = 32;
     skyCanvas.height = 256;
@@ -922,7 +894,6 @@ class FantasyGardenBuilder {
     sunLight.shadow.bias = -0.0004;
     this.scene.add(sunLight);
 
-    // Volumetric-look Pastel Clouds
     const cloudMat = new THREE.MeshStandardMaterial({
       color: 0xffffff,
       roughness: 0.95,
@@ -953,13 +924,11 @@ class FantasyGardenBuilder {
     lawn.receiveShadow = true;
     this.scene.add(lawn);
 
-    // Sculpted Marble Plaza with Beveled Curb
     const plaza = new THREE.Mesh(new THREE.CylinderGeometry(9.6, 9.9, 0.1, 48), this.mats.whiteMarble);
     plaza.position.y = 0.05;
     plaza.receiveShadow = true;
     this.scene.add(plaza);
 
-    // Organic Stepping Stones leading out from the front & side paths
     const stonePositions = [
       [0, 11.2], [0.7, 12.9], [-0.4, 14.6], [0.3, 16.3],
       [11.2, 0], [12.9, 0.6], [14.6, -0.4],
@@ -980,7 +949,6 @@ class FantasyGardenBuilder {
     const radius = 5.4;
     const sides = 8;
 
-    // 3-tier Octagonal Marble Steps
     for (let s = 0; s < 3; s++) {
       const r = radius + (2 - s) * 0.45;
       const h = 0.18;
@@ -1000,7 +968,6 @@ class FantasyGardenBuilder {
       const px = Math.cos(angle) * (radius - 0.35);
       const pz = Math.sin(angle) * (radius - 0.35);
 
-      // Register Solid Pillar Collision
       this.collider.addCircle(px, pz, 0.34);
 
       const pillarGroup = new THREE.Group();
@@ -1012,13 +979,11 @@ class FantasyGardenBuilder {
       pedestal.receiveShadow = true;
       pillarGroup.add(pedestal);
 
-      // Fluted Classical Column Shaft
       const shaft = new THREE.Mesh(new THREE.CylinderGeometry(0.18, 0.22, pillarHeight - 1.2, 24), this.mats.whiteMarble);
       shaft.position.y = 0.92 + (pillarHeight - 1.2) / 2;
       shaft.castShadow = true;
       pillarGroup.add(shaft);
 
-      // Gold Decorative Ring on Column
       const ring = new THREE.Mesh(new THREE.TorusGeometry(0.21, 0.02, 10, 24), this.mats.goldTrim);
       ring.rotation.x = Math.PI / 2;
       ring.position.y = 0.95;
@@ -1029,7 +994,6 @@ class FantasyGardenBuilder {
       capital.castShadow = true;
       pillarGroup.add(capital);
 
-      // Hanging Wrought-Iron Lantern on Pillar Corner
       const lanternArm = new THREE.Mesh(new THREE.BoxGeometry(0.04, 0.04, 0.45), this.mats.wroughtIron);
       lanternArm.position.set(0, pillarHeight - 0.45, 0.25);
       lanternArm.rotation.y = -angle;
@@ -1044,12 +1008,11 @@ class FantasyGardenBuilder {
 
       gazebo.add(pillarGroup);
 
-      // Pinched Hourglass Draped Sheer Curtains (Matching Image 1 & 2)
       const curtainGeo = new THREE.CylinderGeometry(0.32, 0.44, pillarHeight - 0.35, 24, 24, true);
       const posAttr = curtainGeo.attributes.position;
       for (let v = 0; v < posAttr.count; v++) {
         const vy = posAttr.getY(v);
-        const normY = (vy + (pillarHeight - 0.35) / 2) / (pillarHeight - 0.35); // 0 bottom -> 1 top
+        const normY = (vy + (pillarHeight - 0.35) / 2) / (pillarHeight - 0.35);
         const pinch = 0.42 + 0.58 * Math.pow(Math.abs(normY - 0.38) * 1.6, 1.4);
         const angleFolds = Math.atan2(posAttr.getZ(v), posAttr.getX(v));
         const pleat = 1 + Math.sin(angleFolds * 10) * 0.14;
@@ -1063,13 +1026,11 @@ class FantasyGardenBuilder {
       gazebo.add(curtain);
       this.curtains.push({ mesh: curtain, phase: i * 0.8 });
 
-      // Gold Curtain Tie-Back Band
       const tieBack = new THREE.Mesh(new THREE.TorusGeometry(0.19, 0.02, 8, 20), this.mats.goldTrim);
       tieBack.rotation.x = Math.PI / 2;
       tieBack.position.set(px * 0.92, floorY + 1.55, pz * 0.92);
       gazebo.add(tieBack);
 
-      // Balustrade Railings on 6 sides (Leave Front +Z and Back -Z open for walking in!)
       if (i !== 1 && i !== 5) {
         const nx = Math.cos(nextAngle) * (radius - 0.35);
         const nz = Math.sin(nextAngle) * (radius - 0.35);
@@ -1078,7 +1039,6 @@ class FantasyGardenBuilder {
         const span = Math.hypot(nx - px, nz - pz);
         const rotY = Math.atan2(nx - px, nz - pz);
 
-        // Register Solid Railing Collision so player cannot walk through railings
         this.collider.addBox(midX, midZ, 0.32, span, rotY);
 
         const railTop = new THREE.Mesh(new THREE.BoxGeometry(0.2, 0.12, span), this.mats.whiteMarble);
@@ -1092,7 +1052,6 @@ class FantasyGardenBuilder {
         railBot.rotation.y = rotY;
         gazebo.add(railBot);
 
-        // Lathe-Turned Classical Balusters
         const bPoints = [
           new THREE.Vector2(0.055, 0),
           new THREE.Vector2(0.04, 0.15),
@@ -1113,7 +1072,6 @@ class FantasyGardenBuilder {
         }
       }
 
-      // Organic Lush Blue & White Floral Vines along Upper Arch
       const nx = Math.cos(nextAngle) * (radius - 0.35);
       const nz = Math.sin(nextAngle) * (radius - 0.35);
       for (let v = 0; v <= 18; v++) {
@@ -1123,7 +1081,6 @@ class FantasyGardenBuilder {
         const sag = Math.sin(t * Math.PI) * 0.48;
         const vy = floorY + pillarHeight - 0.22 - sag;
 
-        // Clustered multi-leaf foliage
         for (let l = 0; l < 2; l++) {
           const leaf = new THREE.Mesh(new THREE.SphereGeometry(0.16, 8, 8), this.mats.vineLeaf);
           leaf.scale.set(1.3, 0.6, 0.9);
@@ -1136,7 +1093,6 @@ class FantasyGardenBuilder {
           gazebo.add(leaf);
         }
 
-        // Petaled Blue & White Blossoms
         if (v % 2 === 0) {
           const blossomGroup = new THREE.Group();
           const petalMat = v % 4 === 0 ? this.mats.blueFlower : this.mats.whiteFlower;
@@ -1154,7 +1110,6 @@ class FantasyGardenBuilder {
       }
     }
 
-    // Ornate Cornice, Shingled Teal Dome & Lattice Cupola
     const cornice = new THREE.Mesh(new THREE.CylinderGeometry(radius + 0.38, radius + 0.26, 0.36, sides), this.mats.whiteMarble);
     cornice.position.y = floorY + pillarHeight + 0.16;
     cornice.castShadow = true;
@@ -1184,10 +1139,8 @@ class FantasyGardenBuilder {
     const centerGroup = new THREE.Group();
     centerGroup.position.set(0, this.gazeboFloorY, 0);
 
-    // Solid Table Collision (Radius 0.98m so characters never clip into table or cake)
     this.collider.addCircle(0, 0, 0.98);
 
-    // Sculpted Floral Arch behind the table
     const archRadius = 1.65;
     const archTube = new THREE.Mesh(
       new THREE.TorusGeometry(archRadius, 0.075, 16, 40, Math.PI),
@@ -1205,7 +1158,6 @@ class FantasyGardenBuilder {
       centerGroup.add(post);
     });
 
-    // Organic Lush Foliage & Blossoms on the Wedding Arch (No low-poly blocks!)
     for (let i = 0; i <= 26; i++) {
       const a = (i / 26) * Math.PI;
       const fx = Math.cos(a) * archRadius;
@@ -1235,7 +1187,6 @@ class FantasyGardenBuilder {
       centerGroup.add(flowerGroup);
     }
 
-    // Lathe-Turned Classical Marble Pedestal Table
     const pedPoints = [
       new THREE.Vector2(0.46, 0),
       new THREE.Vector2(0.42, 0.12),
@@ -1260,7 +1211,6 @@ class FantasyGardenBuilder {
     tableRim.position.y = 0.91;
     centerGroup.add(tableRim);
 
-    // 3-Tier Detailed Birthday Cake with Piping Beads & Strawberries
     const cakeGroup = new THREE.Group();
     cakeGroup.position.set(0, 0.925, 0);
 
@@ -1289,7 +1239,6 @@ class FantasyGardenBuilder {
       ribbon.position.y = t.y - t.h / 2 + 0.02;
       cakeGroup.add(ribbon);
 
-      // Decorative Pearl Frosting Beads around Top Edge
       const beadCount = Math.floor(t.r * 55);
       for (let b = 0; b < beadCount; b++) {
         const ba = (b / beadCount) * Math.PI * 2;
@@ -1299,7 +1248,6 @@ class FantasyGardenBuilder {
       }
     });
 
-    // Garnish Berries on Cake Rim
     for (let s = 0; s < 6; s++) {
       const sa = (s / 6) * Math.PI * 2;
       const berry = new THREE.Mesh(new THREE.SphereGeometry(0.024, 10, 10), berryMat);
@@ -1308,7 +1256,6 @@ class FantasyGardenBuilder {
       cakeGroup.add(berry);
     }
 
-    // Lit Candles atop the Cake
     const candleMat = new THREE.MeshStandardMaterial({ color: 0xfef08a, roughness: 0.3 });
     const flameMat = new THREE.MeshBasicMaterial({ color: 0xffaa00 });
 
@@ -1336,7 +1283,6 @@ class FantasyGardenBuilder {
   }
 
   buildTeaCartAndFurniture() {
-    // Solid Wrought-Iron Tea Cart (Matching Images 1 & 2)
     const cart = new THREE.Group();
     cart.position.set(-3.8, 0, 6.8);
     cart.rotation.y = 0.45;
@@ -1372,7 +1318,6 @@ class FantasyGardenBuilder {
 
     this.scene.add(cart);
 
-    // Solid Wrought-Iron Chairs
     const chairSpots = [
       [-6.8, 5.5, 0.8],
       [-5.4, 7.2, 0.5],
@@ -1406,7 +1351,6 @@ class FantasyGardenBuilder {
   }
 
   buildPerimeterWallsAndCypressTrees() {
-    // Low Boxwood Hedges around Plaza
     const hedgeMat = new THREE.MeshStandardMaterial({ color: 0x4f8434, roughness: 0.82 });
     for (let i = 0; i < 36; i++) {
       const a = (i / 36) * Math.PI * 2;
@@ -1425,7 +1369,6 @@ class FantasyGardenBuilder {
       this.scene.add(hedge);
     }
 
-    // Neatly Trimmed Multi-Tiered Organic Cypress Trees & Arched Stone Garden Wall
     const wallRadius = 21;
     const segments = 24;
     for (let i = 0; i < segments; i++) {
@@ -1439,7 +1382,6 @@ class FantasyGardenBuilder {
       wallPanel.receiveShadow = true;
       this.scene.add(wallPanel);
 
-      // Multi-layered Organic Cypress Tree (No harsh flat cones)
       const tx = Math.cos(a) * (wallRadius - 2.4);
       const tz = Math.sin(a) * (wallRadius - 2.4);
       this.collider.addCircle(tx, tz, 0.85);
@@ -1596,11 +1538,6 @@ class FantasyGardenBuilder {
   }
 }
 
-/**
- * ============================================================================
- * 5. ANATOMICAL ANIME-FANTASY CHARACTERS (Matching Image 3 Proportions)
- * ============================================================================
- */
 class StylizedCharacter {
   constructor(role = 'male', materials) {
     this.role = role;
@@ -1632,12 +1569,10 @@ class StylizedCharacter {
     const silverArmor = new THREE.MeshStandardMaterial({ color: 0xd8e0ea, roughness: 0.25, metalness: 0.88 });
     const bootMat = new THREE.MeshStandardMaterial({ color: 0x161b26, roughness: 0.35, metalness: 0.25 });
 
-    // Pelvis / Hip Root
     this.hips = new THREE.Group();
     this.hips.position.y = 0.94;
     this.root.add(this.hips);
 
-    // Sculpted Pelvis & Belt
     const pelvisMesh = new THREE.Mesh(new THREE.CylinderGeometry(0.135, 0.145, 0.14, 20), navyMat);
     this.hips.add(pelvisMesh);
 
@@ -1646,11 +1581,9 @@ class StylizedCharacter {
     belt.position.y = 0.05;
     this.hips.add(belt);
 
-    // Torso
     this.torso = new THREE.Group();
     this.hips.add(this.torso);
 
-    // Sculpted Upper Body (Lathe for natural waist-to-shoulder taper)
     const torsoPoints = [
       new THREE.Vector2(0.13, 0.04),
       new THREE.Vector2(0.12, 0.18),
@@ -1665,17 +1598,14 @@ class StylizedCharacter {
     chest.castShadow = true;
     this.torso.add(chest);
 
-    // Neck
     const neck = new THREE.Mesh(new THREE.CylinderGeometry(0.048, 0.055, 0.1, 14), skinMat);
     neck.position.y = 0.51;
     this.torso.add(neck);
 
-    // Chest Emblem / Starlight Brooch
     const brooch = new THREE.Mesh(new THREE.OctahedronGeometry(0.042), this.role === 'male' ? goldMat : cyanGemMat);
     brooch.position.set(0, 0.35, 0.155);
     this.torso.add(brooch);
 
-    // Head & Detailed Anime Hair
     this.head = new THREE.Group();
     this.head.position.y = 0.55;
     this.torso.add(this.head);
@@ -1686,7 +1616,6 @@ class StylizedCharacter {
     face.castShadow = true;
     this.head.add(face);
 
-    // Expressive Amber/Gold Eyes with Highlights
     const eyeMat = new THREE.MeshBasicMaterial({ color: 0xd97706 });
     const glintMat = new THREE.MeshBasicMaterial({ color: 0xffffff });
     [-0.052, 0.052].forEach((ex) => {
@@ -1701,7 +1630,6 @@ class StylizedCharacter {
     });
 
     if (this.role === 'male') {
-      // Layered Dark Brown Hair with Bangs
       const hairMat = new THREE.MeshStandardMaterial({ color: 0x36241c, roughness: 0.55 });
       const hairBack = new THREE.Mesh(new THREE.SphereGeometry(0.16, 22, 22), hairMat);
       hairBack.position.set(0, 0.15, -0.02);
@@ -1715,7 +1643,6 @@ class StylizedCharacter {
         this.head.add(bang);
       }
 
-      // Asymmetric Navy Shoulder Cape & Engraved Silver Pauldron (Matching Image 3 Left)
       const cape = new THREE.Mesh(new THREE.CylinderGeometry(0.16, 0.25, 0.22, 20, 1, true), navyMat);
       cape.position.y = 0.39;
       cape.rotation.z = 0.08;
@@ -1726,7 +1653,6 @@ class StylizedCharacter {
       pauldron.position.set(-0.20, 0.42, 0);
       this.torso.add(pauldron);
 
-      // Tailored Navy & Gold-Trimmed Long Coat Tails
       [-0.095, 0.095].forEach((tx, idx) => {
         const coatTail = new THREE.Mesh(new THREE.BoxGeometry(0.155, 0.68, 0.025), navyMat);
         coatTail.position.set(tx, -0.34, -0.10);
@@ -1736,7 +1662,6 @@ class StylizedCharacter {
         this.hips.add(coatTail);
       });
     } else {
-      // Golden Blonde Bob Hair with Side Locks & White Flower (Matching Image 3 Right)
       const blondeMat = new THREE.MeshStandardMaterial({ color: 0xf4d484, roughness: 0.48 });
       const hairCap = new THREE.Mesh(new THREE.SphereGeometry(0.16, 22, 22), blondeMat);
       hairCap.position.set(0, 0.15, -0.02);
@@ -1756,7 +1681,6 @@ class StylizedCharacter {
         this.head.add(lock);
       });
 
-      // White 5-Petal Hair Flower
       const flowerPin = new THREE.Group();
       for (let p = 0; p < 5; p++) {
         const pa = (p / 5) * Math.PI * 2;
@@ -1767,7 +1691,6 @@ class StylizedCharacter {
       flowerPin.position.set(-0.13, 0.22, 0.07);
       this.head.add(flowerPin);
 
-      // Flowing White & Gold Scarf Ribbons
       this.scarfLeft = new THREE.Mesh(new THREE.BoxGeometry(0.075, 0.72, 0.012), whiteFabric);
       this.scarfLeft.position.set(-0.22, 0.1, -0.13);
       this.scarfLeft.rotation.z = -0.35;
@@ -1778,7 +1701,6 @@ class StylizedCharacter {
       this.scarfRight.rotation.z = 0.35;
       this.torso.add(this.scarfRight);
 
-      // Pleated Flowing Skirt with Gold Hem
       const skirtGeo = new THREE.CylinderGeometry(0.14, 0.46, 0.62, 28, 1, true);
       const skirt = new THREE.Mesh(skirtGeo, navyMat);
       skirt.position.y = -0.28;
@@ -1791,7 +1713,6 @@ class StylizedCharacter {
       this.hips.add(skirtTrim);
     }
 
-    // Articulated Tapered Arms + Hands
     this.leftArm = this.createArm(this.role === 'male' ? whiteFabric : skinMat, navyMat, skinMat);
     this.leftArm.position.set(-0.19, 0.42, 0);
     this.torso.add(this.leftArm);
@@ -1800,7 +1721,6 @@ class StylizedCharacter {
     this.rightArm.position.set(0.19, 0.42, 0);
     this.torso.add(this.rightArm);
 
-    // Articulated Tapered Legs + Boots + Cyan Gems
     this.leftLeg = this.createLeg(bootMat, goldMat, cyanGemMat, skinMat);
     this.leftLeg.position.set(-0.088, -0.02, 0);
     this.hips.add(this.leftLeg);
@@ -1836,7 +1756,6 @@ class StylizedCharacter {
     thigh.castShadow = true;
     pivot.add(thigh);
 
-    // Knee Trim & Cyan Gem
     const kneeTrim = new THREE.Mesh(new THREE.TorusGeometry(0.056, 0.012, 8, 18), goldMat);
     kneeTrim.rotation.x = Math.PI / 2;
     kneeTrim.position.y = -0.42;
@@ -1938,17 +1857,11 @@ class StylizedCharacter {
   }
 }
 
-/**
- * ============================================================================
- * 6. MOBILE-FIRST GAME ENGINE, VIRTUAL JOYSTICK & TOUCH CAMERA ORBIT
- * ============================================================================
- */
 class CelestialGardenGame {
   constructor() {
     this.container = document.getElementById('canvas-container');
     this.sound = new SoundEngine();
 
-    // Renderer with ACES Filmic Tone Mapping & IBL Environment Reflections
     this.scene = new THREE.Scene();
     this.camera = new THREE.PerspectiveCamera(56, window.innerWidth / window.innerHeight, 0.1, 160);
     this.renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
@@ -1960,25 +1873,21 @@ class CelestialGardenGame {
     this.renderer.toneMappingExposure = 1.05;
     this.container.appendChild(this.renderer.domElement);
 
-    // Realistic PBR Environment Reflections (Makes gold, silver, iron & marble gleam)
     const pmremGenerator = new THREE.PMREMGenerator(this.renderer);
     this.scene.environment = pmremGenerator.fromScene(new RoomEnvironment(), 0.04).texture;
     this.scene.environmentIntensity = 0.55;
 
-    // Physics Collider & World
     this.collider = new CollisionWorld();
     this.materials = PBRMaterialFactory.buildLibrary();
     this.garden = new FantasyGardenBuilder(this.scene, this.materials, this.collider);
     this.garden.build();
 
-    // Players
     this.selectedRole = 'male';
     this.isSoloCompanionMode = true;
     this.localPlayer = null;
     this.remotePlayer = null;
     this.jointEmote = null;
 
-    // Desktop & Mobile Controls
     this.keys = {};
     this.joyVec = { x: 0, y: 0 };
     this.mobileSprint = false;
@@ -1990,7 +1899,6 @@ class CelestialGardenGame {
     this.lastTouchY = 0;
     this.pinchDist = 0;
 
-    // Networking
     this.peer = null;
     this.conn = null;
     this.lastSyncTime = 0;
@@ -2052,17 +1960,15 @@ class CelestialGardenGame {
       this.triggerBlowCandles(true);
     };
 
-    // Mobile Sprint Toggle Button
     const btnRun = document.getElementById('btn-run-toggle');
-    btnRun.addEventListener('touchstart', (e) => {
+    const toggleRun = (e) => {
       e.preventDefault();
+      e.stopPropagation();
       this.mobileSprint = !this.mobileSprint;
       btnRun.classList.toggle('active', this.mobileSprint);
-    });
-    btnRun.addEventListener('click', () => {
-      this.mobileSprint = !this.mobileSprint;
-      btnRun.classList.toggle('active', this.mobileSprint);
-    });
+    };
+    btnRun.addEventListener('touchstart', toggleRun, { passive: false });
+    btnRun.addEventListener('click', toggleRun);
   }
 
   initNetwork() {
@@ -2156,7 +2062,6 @@ class CelestialGardenGame {
   }
 
   bindDesktopAndTouchInputs() {
-    // 1. Desktop Keyboard
     window.addEventListener('keydown', (e) => {
       this.keys[e.code] = true;
       if (['KeyW', 'KeyA', 'KeyS', 'KeyD'].includes(e.code) && this.jointEmote) {
@@ -2165,7 +2070,6 @@ class CelestialGardenGame {
     });
     window.addEventListener('keyup', (e) => (this.keys[e.code] = false));
 
-    // 2. Desktop Mouse Orbit
     const canvas = this.renderer.domElement;
     canvas.addEventListener('mousedown', () => (this.isDragging = true));
     window.addEventListener('mouseup', () => (this.isDragging = false));
@@ -2179,7 +2083,6 @@ class CelestialGardenGame {
       this.camDist = THREE.MathUtils.clamp(this.camDist + e.deltaY * 0.004, 2.4, 12.0);
     });
 
-    // 3. Mobile Touch Anywhere on Screen to Rotate & Pinch-to-Zoom Camera
     let camTouchId = null;
     canvas.addEventListener('touchstart', (e) => {
       if (e.touches.length === 1 && camTouchId === null) {
@@ -2235,11 +2138,10 @@ class CelestialGardenGame {
     canvas.addEventListener('touchend', clearCamTouch);
     canvas.addEventListener('touchcancel', clearCamTouch);
 
-    // 4. Bottom-Left Virtual Analog Joystick (Multi-touch independent!)
     const joyZone = document.getElementById('joystick-zone');
     const joyKnob = document.getElementById('joystick-knob');
     let joyTouchId = null;
-    const maxRadius = 38;
+    const maxRadius = 42;
 
     const updateJoystick = (clientX, clientY) => {
       const rect = joyZone.getBoundingClientRect();
@@ -2297,7 +2199,6 @@ class CelestialGardenGame {
     joyZone.addEventListener('touchend', resetJoystick);
     joyZone.addEventListener('touchcancel', resetJoystick);
 
-    // 5. Resize Handling
     window.addEventListener('resize', () => {
       this.camera.aspect = window.innerWidth / window.innerHeight;
       this.camera.updateProjectionMatrix();
@@ -2393,13 +2294,11 @@ class CelestialGardenGame {
     const right = new THREE.Vector3(Math.cos(this.camYaw), 0, -Math.sin(this.camYaw));
     const moveDir = new THREE.Vector3();
 
-    // Keyboard Input
     if (this.keys['KeyW'] || this.keys['ArrowUp']) moveDir.add(forward);
     if (this.keys['KeyS'] || this.keys['ArrowDown']) moveDir.sub(forward);
     if (this.keys['KeyD'] || this.keys['ArrowRight']) moveDir.add(right);
     if (this.keys['KeyA'] || this.keys['ArrowLeft']) moveDir.sub(right);
 
-    // Virtual Joystick Input
     if (Math.hypot(this.joyVec.x, this.joyVec.y) > 0.08) {
       moveDir.addScaledVector(right, this.joyVec.x);
       moveDir.addScaledVector(forward, -this.joyVec.y);
@@ -2413,7 +2312,6 @@ class CelestialGardenGame {
       this.localPlayer.root.position.x += moveDir.x * speed * dt;
       this.localPlayer.root.position.z += moveDir.z * speed * dt;
 
-      // Solid Collision Resolution (Blocks passing through railings, pillars, cake table, trees, etc.)
       this.collider.resolveMovement(this.localPlayer.root.position, 0.34);
 
       this.localPlayer.root.position.y = this.getGroundHeightAt(
@@ -2427,7 +2325,6 @@ class CelestialGardenGame {
       this.localPlayer.animState = 'idle';
     }
 
-    // AI Companion Follow with Solid Obstacle Avoidance
     if (this.isSoloCompanionMode && this.remotePlayer) {
       const toLocal = this.localPlayer.root.position.clone().sub(this.remotePlayer.root.position).setY(0);
       const dist = toLocal.length();
@@ -2450,7 +2347,6 @@ class CelestialGardenGame {
       }
     }
 
-    // Character-to-Character Solid Separation (Prevents two players overlapping inside each other)
     if (this.remotePlayer && !this.jointEmote) {
       const p1 = this.localPlayer.root.position;
       const p2 = this.remotePlayer.root.position;
